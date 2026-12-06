@@ -5,7 +5,7 @@ WORKDIR /src
 COPY . .
 RUN cargo build --locked --release -p scrobl-cli && mkdir /data
 
-FROM gcr.io/distroless/cc-debian13:nonroot@sha256:cb87acc574abe719b6e5c547384defa2f7b1f24af9605d3f618cf852495d8be2
+FROM gcr.io/distroless/cc-debian13:nonroot@sha256:46bae1955087b0be4992274c775bbc94896c664fad4a45c0ab0cbbb6d4cf47ea
 LABEL org.opencontainers.image.source="https://github.com/kelchm/scrobl" \
       org.opencontainers.image.description="Keeps a local SQLite copy of a Last.fm listening history. Unofficial." \
       org.opencontainers.image.licenses="MIT"
