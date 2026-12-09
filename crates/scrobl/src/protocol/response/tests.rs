@@ -204,6 +204,13 @@ fn truncated_json_is_a_decode_error() {
 }
 
 #[test]
+fn numbers_too_big_for_u64_follow_the_json_grammar() {
+    let error = decoded(200, b"184467440737095516160.").unwrap_err();
+    assert_eq!(error.kind(), ErrorKind::Decode);
+    assert!(decoded(200, b"18446744073709551616.5").is_ok());
+}
+
+#[test]
 fn invalid_utf8_is_a_decode_error() {
     for body in [
         &b"{\"user\":\"\xff\xfe\"}"[..],
