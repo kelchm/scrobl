@@ -27,7 +27,9 @@ required-features = ["client"]
 bytes = "1.7.1"
 form_urlencoded = "1.2.0"
 md-5 = "0.11.0"
-reqwest = { version = "0.13.0", default-features = false, features = ["rustls"], optional = true }
+# Before 0.13.2, with `native-tls` on, it offers HTTP/2 it cannot speak,
+# and 0.13.0 does not build for Android.
+reqwest = { version = "0.13.2", default-features = false, features = ["rustls"], optional = true }
 # The first to pin `serde_derive` to its own version.
 serde = { version = "1.0.103", features = ["derive"] }
 # The first to parse a number too big for `u64` by the JSON grammar.

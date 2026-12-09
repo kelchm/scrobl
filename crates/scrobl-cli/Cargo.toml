@@ -30,7 +30,7 @@ doc = false
 # the database format does not depend on the host.
 rusqlite = { version = "0.42.0", default-features = false, features = ["bundled", "fallible_uint"] }
 scrobl.workspace = true
-# The current-thread runtime the client is driven on.
+# The current-thread runtime the client is driven on. As the library's.
 tokio = { version = "1.39.1", features = ["rt"] }
 
 [dev-dependencies]
