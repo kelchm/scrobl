@@ -1,6 +1,6 @@
 # The same Debian as the image below, so the binary links against the C
 # library it will run with.
-FROM rust:1.100.1-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578 AS build
+FROM rust:1.101.0-slim-trixie@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS build
 WORKDIR /src
 COPY . .
 RUN cargo build --locked --release -p scrobl-cli && mkdir /data
