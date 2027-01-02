@@ -39,7 +39,7 @@ jobs:
       # A version is a commit of `main`. A tag put anywhere else would
       # publish what was never merged, and that could not be taken back.
       - run: git merge-base --is-ancestor HEAD origin/main
-      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+      - uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
       # The tag is the one version every crate has.
       - run: >
           test "${TAG#v}" = "$(cargo metadata --no-deps --format-version 1
